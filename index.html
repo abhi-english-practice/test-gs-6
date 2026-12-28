@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MOCK TEST TERM 1 | Abhiuyen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #15171E;
+    --ink-soft: #2E3240;
+    --muted: #5C6274;
+    --paper: #FFFDF7;
+    --canvas: #F5F1E6;
+    --surface: #FAF7EE;
+    --line: #DCD5C5;
+    --coral: #FF5A36;
+    --amber: #F5B82E;
+    --emerald: #10B981;
+    --emerald-bg: #E6F8F1;
+    --emerald-ink: #065F46;
+    --royal: #2563EB;
+    --royal-bg: #EBF2FF;
+    --danger: #DC2626;
+    --danger-bg: #FEECEC;
+    --indigo-vi: #282888;
+    --indigo-vi-bg: #EEF0FF;
+    --shadow-sm: 2px 2px 0 var(--ink);
+    --shadow-md: 4px 4px 0 var(--ink);
+    --shadow-lg: 6px 6px 0 var(--ink);
+    --hl-1: #FDE68A;
+    --hl-2: #A7F3D0;
+    --hl-3: #BAE6FD;
+    --hl-4: #FECDD3;
+    --hl-5: #DDD6FE;
+    --left-ratio: 69%;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--canvas); color: var(--ink);
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font-family: inherit; }
+
+  .dossier-stripe {
+    height: 7px; width: 100%;
+    background: linear-gradient(90deg, var(--coral) 0% 25%, var(--amber) 25% 50%, var(--emerald) 50% 75%, var(--royal) 75% 100%);
+  }
+
+  .hero {
+    background: var(--ink); color: var(--paper);
+    position: sticky; top: 0; z-index: 60;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hero-inner {
+    max-width: 1460px; margin: 0 auto; padding: 11px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .hero-brand { display: flex; align-items: center; gap: 12px; }
+  .paper-code-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    background: var(--coral); color: #fff; padding: 5px 9px;
+    border: 2px solid var(--paper); border-radius: 4px; white-space: nowrap;
+  }
+  .hero-title {
+    margin: 0; font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(16px, 2vw, 21px); font-weight: 700; letter-spacing: 0.03em; color: var(--paper);
+  }
+  .hero-sub { font-size: 11.5px; color: #C7CBD6; margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-slogan { color: var(--amber); font-weight: 600; }
+  .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .segmented {
+    display: inline-flex; background: #232733;
+    border: 1.5px solid #42485B; border-radius: 6px; padding: 2px;
+  }
+  .seg-btn {
+    background: transparent; border: none; color: #C9CEDB;
+    font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 4px;
+    cursor: pointer; transition: 0.15s; white-space: nowrap;
+  }
+  .seg-btn.active { background: var(--paper); color: var(--ink); }
+  .seg-btn.test-active { background: var(--amber); color: var(--ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; padding: 6px 11px;
+    border-radius: 6px; border: 2px solid var(--ink);
+    background: var(--paper); color: var(--ink); cursor: pointer;
+    box-shadow: var(--shadow-sm); transition: 0.1s; white-space: nowrap;
+  }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .btn-dark { background: #232733; color: var(--paper); border-color: #545B70; box-shadow: 2px 2px 0 #000; }
+  .btn-dark.active { background: var(--royal); border-color: var(--paper); color: #fff; }
+  .btn-coral { background: var(--coral); color: #fff; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-amber { background: var(--amber); color: var(--ink); }
+  .btn-sm { padding: 4px 8px; font-size: 11px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .badge-count {
+    font-family: 'JetBrains Mono', monospace; background: var(--coral); color: #fff;
+    padding: 1px 6px; border-radius: 99px; font-size: 10.5px;
+  }
+
+  .timer-chip {
+    display: none; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+    background: var(--amber); color: var(--ink); border: 2px solid var(--paper);
+    border-radius: 6px; padding: 4px 9px;
+  }
+  body.mode-test .timer-chip { display: inline-flex; }
+  .timer-chip.warn { background: #F97316; color: #fff; }
+  .timer-chip.crit { background: var(--danger); color: #fff; }
+
+  .instructions-bar { max-width: 1460px; margin: 12px auto 0; padding: 0 18px; }
+  .instructions-card {
+    background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-sm);
+    border-radius: 8px; padding: 9px 14px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px;
+  }
+  .candidate-strip { display: none; flex-wrap: wrap; gap: 8px; }
+  body.mode-test .candidate-strip { display: flex; }
+  .cand-input {
+    border: 1.5px solid var(--ink); border-radius: 5px; padding: 4px 8px;
+    font-size: 12px; background: #fff; width: 150px;
+  }
+
+  .workspace {
+    max-width: 1460px; margin: 12px auto 26px; padding: 0 18px;
+    display: grid; grid-template-columns: minmax(0, var(--left-ratio)) 12px minmax(280px, 1fr);
+    align-items: start;
+  }
+  .resizer { width: 12px; cursor: col-resize; align-self: stretch; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .resizer::before { content: ""; width: 4px; height: 64px; border-radius: 99px; background: #C7BFA9; }
+  .resizer:hover::before, .resizer.dragging::before { background: var(--coral); height: 96px; }
+
+  .paper-panel {
+    background: var(--paper); border: 2px solid var(--ink);
+    box-shadow: var(--shadow-md); border-radius: 10px; overflow: hidden; min-width: 0;
+  }
+  .toolbar {
+    background: var(--surface); border-bottom: 2px solid var(--ink);
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .part-tabs, .filter-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 99px;
+    border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer;
+  }
+  .chip.active { background: var(--ink); color: var(--paper); }
+  .chip.chip-wrong.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .chip.chip-ok.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .chip.chip-flag.active { background: var(--amber); color: var(--ink); }
+
+  .hl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; }
+  .swatch { width: 21px; height: 21px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer; }
+  .swatch.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+  .tool-pill {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+    border: 1.5px solid var(--ink); background: #fff; cursor: pointer;
+  }
+  .tool-pill.active { background: var(--coral); color: #fff; }
+  mark.hl { padding: 0 2px; border-radius: 3px; color: inherit; cursor: pointer; }
+  mark.hl-1 { background: var(--hl-1); } mark.hl-2 { background: var(--hl-2); }
+  mark.hl-3 { background: var(--hl-3); } mark.hl-4 { background: var(--hl-4); } mark.hl-5 { background: var(--hl-5); }
+  body.eraser-mode mark.hl:hover { outline: 2px dashed var(--danger); opacity: 0.65; }
+
+  .questions-container { padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .part-divider {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 2px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+    background: #F4EFE1; padding: 6px 12px; font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 12.5px; letter-spacing: 0.03em; text-transform: uppercase;
+    margin-top: 4px; border-radius: 4px;
+  }
+  .part-divider span.p-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--coral); }
+
+  .passage-box {
+    background: #FAF7EE; border: 1.5px solid var(--ink); border-left: 5px solid var(--royal);
+    border-radius: 6px; padding: 12px 15px; font-size: 14px; line-height: 1.65;
+  }
+  .passage-box h4 { margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--royal); text-transform: uppercase; }
+  .passage-box p { margin: 0 0 8px; }
+  .passage-box p:last-child { margin-bottom: 0; }
+
+  .q-card {
+    background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 8px;
+    padding: 12px 14px; position: relative;
+  }
+  .q-card.is-correct { border-left: 5px solid var(--emerald); }
+  .q-card.is-wrong { border-left: 5px solid var(--danger); }
+  .q-card.is-flagged { border-top: 3px solid var(--amber); }
+  .q-card.focus-highlight { box-shadow: 0 0 0 3px var(--royal); }
+
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .q-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+    background: var(--ink); color: var(--paper); padding: 2px 8px; border-radius: 4px;
+  }
+  .q-status-tag {
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; text-transform: uppercase;
+  }
+  .q-status-tag.ok { background: var(--emerald-bg); color: var(--emerald-ink); border: 1px solid var(--emerald); }
+  .q-status-tag.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  .q-actions { display: flex; gap: 5px; }
+  .icon-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink-soft);
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; cursor: pointer;
+  }
+  .icon-btn.flagged { background: var(--amber); border-color: var(--ink); }
+  .icon-btn.vi-on { background: var(--indigo-vi); border-color: var(--indigo-vi); color: #fff; }
+  body.mode-test .only-practice { display: none !important; }
+  body.mode-practice .only-test { display: none !important; }
+
+  .q-stem { font-size: 14.5px; font-weight: 500; margin: 0 0 8px; line-height: 1.6; }
+  .sign-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; border: 2px solid var(--ink); border-radius: 6px;
+    padding: 8px 12px; margin: 4px 0 10px;
+  }
+  .vi-stem {
+    display: none; margin: 4px 0 9px; padding: 5px 10px;
+    background: var(--indigo-vi-bg); border-left: 3px solid var(--indigo-vi);
+    color: var(--indigo-vi); font-size: 13px; border-radius: 0 5px 5px 0;
+  }
+  .vi-stem.show { display: block; }
+
+  .opts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .opts-grid.short-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .opt-btn {
+    text-align: left; display: flex; align-items: flex-start; gap: 8px;
+    padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 6px;
+    background: #FFFDF9; cursor: pointer; color: var(--ink); font-size: 13.5px; line-height: 1.4;
+  }
+  .opt-btn:hover { border-color: var(--ink); background: #FAF5E6; }
+  .opt-letter {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11.5px;
+    min-width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0;
+  }
+  .opt-btn.selected { border-color: var(--royal); background: var(--royal-bg); }
+  .opt-btn.selected .opt-letter { background: var(--royal); color: #fff; border-color: var(--royal); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-bg); }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .text-answer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+  .text-answer-input {
+    flex: 1; min-width: 200px; border: 1.5px solid var(--ink); border-radius: 6px;
+    padding: 8px 11px; font-size: 14px; background: #FFFDF9;
+  }
+  .text-answer-input:focus { outline: none; border-color: var(--royal); box-shadow: 0 0 0 2px var(--royal-bg); }
+  .text-answer-input.is-ok { border-color: var(--emerald); background: var(--emerald-bg); }
+  .text-answer-input.is-bad { border-color: var(--danger); background: var(--danger-bg); }
+  .rewrite-prefix { font-weight: 700; color: var(--ink-soft); font-size: 14px; }
+
+  .exp-panel { display: none; margin-top: 9px; border-top: 1.5px dashed var(--line); padding-top: 8px; font-size: 13px; }
+  .exp-panel.show { display: block; }
+  .exp-box {
+    background: #F4F9F6; border-left: 4px solid var(--emerald);
+    padding: 6px 10px; border-radius: 0 6px 6px 0;
+  }
+
+  .focus-nav {
+    display: none; justify-content: space-between; align-items: center;
+    padding: 12px 16px; border-top: 2px solid var(--ink); background: var(--surface);
+  }
+  .focus-nav.show { display: flex; }
+
+  .paper-footer-submit {
+    display: none; padding: 12px 16px; border-top: 2px solid var(--ink);
+    background: #FFF7E0; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  body.mode-test .paper-footer-submit { display: flex; }
+
+  .omr-panel {
+    background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-md);
+    border-radius: 10px; overflow: hidden; position: sticky; top: 82px;
+    max-height: calc(100vh - 100px); display: flex; flex-direction: column;
+  }
+  .omr-head {
+    background: var(--ink); color: var(--paper); padding: 10px 13px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1.5px solid var(--ink); background: var(--surface); }
+  .stat-cell { padding: 7px 3px; text-align: center; border-right: 1px solid var(--line); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-val { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; line-height: 1.1; }
+  .stat-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; margin-top: 2px; }
+  .c-ok { color: var(--emerald-ink); } .c-bad { color: var(--danger); } .c-blue { color: var(--royal); }
+
+  .omr-body { padding: 9px; overflow-y: auto; flex: 1; }
+  .omr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+  .omr-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 5px; border-radius: 4px; border: 1px solid transparent; cursor: pointer;
+  }
+  .omr-row:hover { background: #F1EBDA; }
+  .omr-row.active-q { background: var(--royal-bg); border-color: var(--royal); }
+  .omr-row.is-flagged .omr-qnum { background: var(--amber); color: var(--ink); }
+  .omr-qnum { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; min-width: 22px; text-align: center; border-radius: 3px; }
+  .omr-bubbles { display: flex; gap: 3px; }
+  .bubble {
+    width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  }
+  .bubble.picked { background: var(--ink); color: #fff; }
+  .bubble.ok { background: var(--emerald); border-color: var(--emerald-ink); color: #fff; }
+  .bubble.bad { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .omr-pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    padding: 1px 6px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: #fff;
+  }
+  .omr-pill.picked { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .omr-pill.ok { background: var(--emerald); color: #fff; border-color: var(--emerald-ink); }
+  .omr-pill.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .omr-foot { border-top: 2px solid var(--ink); background: var(--surface); padding: 9px 12px; display: flex; flex-direction: column; gap: 7px; }
+
+  #sel-popup {
+    position: fixed; z-index: 120; display: none; background: var(--ink); color: var(--paper);
+    border: 2px solid var(--paper); box-shadow: var(--shadow-md); border-radius: 8px;
+    padding: 5px 7px; align-items: center; gap: 5px;
+  }
+  #sel-popup.show { display: inline-flex; }
+  #sel-popup .sw-pop { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #fff; cursor: pointer; }
+  #sel-popup .pop-btn {
+    border: 1px solid #575E75; background: #262A38; color: #fff;
+    font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 5px; cursor: pointer;
+  }
+
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(21,23,30,0.52); z-index: 140; display: none; justify-content: flex-end; }
+  .drawer-backdrop.show { display: flex; }
+  .drawer { width: min(420px, 100vw); height: 100%; background: var(--paper); border-left: 3px solid var(--ink); display: flex; flex-direction: column; }
+  .drawer-head { background: var(--ink); color: var(--paper); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .drawer-controls { padding: 10px 14px; background: var(--surface); border-bottom: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 7px; }
+  .drawer input[type="text"] { border: 1.5px solid var(--ink); border-radius: 5px; padding: 5px 8px; font-size: 12px; background: #fff; }
+  .vocab-list { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .vocab-item { background: #fff; border: 1.5px solid var(--ink); border-radius: 7px; padding: 8px 10px; }
+  .drawer-foot { padding: 10px 14px; border-top: 2px solid var(--ink); background: var(--surface); display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(21,23,30,0.62); z-index: 160; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.show { display: flex; }
+  .modal-card { background: var(--paper); border: 2.5px solid var(--ink); box-shadow: var(--shadow-lg); border-radius: 10px; width: min(620px, 100%); max-height: 92vh; overflow-y: auto; }
+  .modal-head { background: var(--ink); color: var(--paper); padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
+  .modal-body { padding: 16px 18px; }
+  .result-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; margin-bottom: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 125px); gap: 9px; }
+  .kpi-box { background: #fff; border: 1.5px solid var(--ink); border-radius: 7px; padding: 8px; text-align: center; }
+  .kpi-box .big { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; }
+  .kpi-box .lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .part-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
+  .part-table th, .part-table td { border: 1.5px solid var(--ink); padding: 5px 7px; text-align: center; }
+  .part-table th { background: var(--ink); color: var(--paper); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+
+  .site-footer { max-width: 1460px; margin: 0 auto 24px; padding: 0 18px; }
+  .footer-inner { border-top: 2px solid var(--ink); padding-top: 9px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--ink); color: var(--paper); border: 2px solid var(--amber);
+    padding: 8px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 600; z-index: 200; transition: transform 0.2s;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #print-area { display: none; }
+
+  @media (max-width: 980px) {
+    .workspace { grid-template-columns: 1fr; gap: 14px; }
+    .resizer { display: none; }
+    .omr-panel { position: static; max-height: none; }
+    .opts-grid.short-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .opts-grid, .opts-grid.short-opts { grid-template-columns: 1fr; }
+    .hero-inner { padding: 10px 12px; }
+    .workspace, .instructions-bar, .site-footer { padding: 0 10px; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .hero, .dossier-stripe, .instructions-bar, .workspace, .site-footer, .modal-backdrop, .drawer-backdrop, #sel-popup, #toast { display: none !important; }
+    #print-area { display: block !important; color: #15171E; font-family: 'Be Vietnam Pro', sans-serif; }
+    .p-stripe { height: 5px; background: linear-gradient(90deg,#FF5A36 0 25%,#F5B82E 25% 50%,#10B981 50% 75%,#2563EB 75% 100%); margin-bottom: 10px; }
+    .p-header { background: #15171E; color: #FFFDF7; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; margin-bottom: 10px; }
+    .p-header h1 { margin: 0; font-size: 16px; font-family: 'Space Grotesk', sans-serif; }
+    .p-header .p-sub { font-size: 10px; color: #F5B82E; margin-top: 2px; }
+    .p-q { border: 1px solid #C9C3B6; border-radius: 4px; padding: 6px 9px; margin-bottom: 6px; page-break-inside: avoid; font-size: 9.8px; line-height: 1.4; }
+    .p-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 10px; margin: 3px 0; font-size: 9.3px; }
+    .p-opts .ans-ok { background: #E6F8F1; border: 1px solid #10B981; font-weight: 700; color: #065F46; padding: 1px 4px; border-radius: 2px; }
+    .p-opts .ans-bad { background: #FEECEC; border: 1px solid #DC2626; color: #991B1B; padding: 1px 4px; border-radius: 2px; }
+    .p-exp { background: #F4F9F6; border-left: 3px solid #10B981; padding: 2px 7px; font-size: 9px; margin-top: 2px; }
+    .p-foot { border-top: 1px solid #15171E; margin-top: 12px; padding-top: 5px; font-size: 8.5px; color: #5C6274; display: flex; justify-content: space-between; }
+  }
+</style>
+</head>
+<body class="mode-practice">
+  <div class="dossier-stripe"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-brand">
+        <span class="paper-code-badge">TERM 1</span>
+        <div>
+          <h1 class="hero-title">MOCK TEST TERM 1</h1>
+          <div class="hero-sub">
+            <span>85 Questions · 7 Parts</span>
+            <span>·</span>
+            <span class="hero-slogan">Abhiuyen - Practice makes perfect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="segmented">
+          <button class="seg-btn active" id="btn-mode-practice" onclick="setMode('practice')">Practice</button>
+          <button class="seg-btn" id="btn-mode-test" onclick="setMode('test')">Test</button>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="btn-view-full" onclick="setView('full')">Full</button>
+          <button class="seg-btn" id="btn-view-focus" onclick="setView('focus')">1/1</button>
+        </div>
+        <div class="timer-chip" id="timer-chip">
+          <span id="timer-display">60:00</span>
+          <button class="icon-btn" id="btn-timer-toggle" onclick="toggleTimer()">Pause</button>
+        </div>
+        <button class="btn btn-dark only-practice" id="btn-global-vi" onclick="toggleGlobalVi()">VI: Off</button>
+        <button class="btn btn-amber" onclick="openVocabDrawer()">Vocab <span class="badge-count" id="vocab-count">0</span></button>
+        <button class="btn btn-emerald only-practice" onclick="printAnswerKey()">Answer Key PDF</button>
+        <button class="btn btn-coral only-test" onclick="promptSubmitTest()">Submit Test</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="instructions-bar">
+    <div class="instructions-card">
+      <div><strong>MOCK TEST TERM 1</strong> — Complete all 85 questions. Select any word to highlight, pronounce, or save to your Vocabulary Notebook.</div>
+      <div class="candidate-strip">
+        <input class="cand-input" id="cand-name" type="text" placeholder="Full Name" />
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace" id="workspace">
+    <section class="paper-panel">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="part-tabs" id="part-tabs">
+            <button class="chip active" data-part="all" onclick="setPart('all')">All (85)</button>
+            <button class="chip" data-part="Part 1" onclick="setPart('Part 1')">P1 (1-44)</button>
+            <button class="chip" data-part="Part 2" onclick="setPart('Part 2')">P2 Signs</button>
+            <button class="chip" data-part="Part 3" onclick="setPart('Part 3')">P3 Cloze</button>
+            <button class="chip" data-part="Part 4" onclick="setPart('Part 4')">P4 Read</button>
+            <button class="chip" data-part="Part 5" onclick="setPart('Part 5')">P5 Word Form</button>
+            <button class="chip" data-part="Part 6" onclick="setPart('Part 6')">P6 Rearrange</button>
+            <button class="chip" data-part="Part 7" onclick="setPart('Part 7')">P7 Rewrite</button>
+          </div>
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="chip active" data-filter="all" onclick="setFilter('all')">All</button>
+            <button class="chip" data-filter="unanswered" onclick="setFilter('unanswered')">Left</button>
+            <button class="chip chip-wrong only-practice" data-filter="wrong" onclick="setFilter('wrong')">Wrong</button>
+            <button class="chip chip-ok only-practice" data-filter="correct" onclick="setFilter('correct')">Correct</button>
+            <button class="chip chip-flag" data-filter="flagged" onclick="setFilter('flagged')">Flag</button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <div class="hl-bar">
+            <span style="color:var(--muted);font-size:11px;">HL:</span>
+            <button class="swatch active" data-hl="1" style="background:var(--hl-1)" onclick="pickHlColor(1)"></button>
+            <button class="swatch" data-hl="2" style="background:var(--hl-2)" onclick="pickHlColor(2)"></button>
+            <button class="swatch" data-hl="3" style="background:var(--hl-3)" onclick="pickHlColor(3)"></button>
+            <button class="swatch" data-hl="4" style="background:var(--hl-4)" onclick="pickHlColor(4)"></button>
+            <button class="swatch" data-hl="5" style="background:var(--hl-5)" onclick="pickHlColor(5)"></button>
+            <button class="tool-pill" id="btn-eraser" onclick="toggleEraser()">Eraser</button>
+            <button class="tool-pill" onclick="clearAllHighlights()">Clear HL</button>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <label class="only-practice" style="font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+              <input type="checkbox" id="chk-auto-grade" checked onchange="state.autoGrade=this.checked; renderQuestions();" /> Instant Check
+            </label>
+            <button class="btn btn-sm btn-coral only-practice" onclick="reviewWrong()">Review Wrong</button>
+            <button class="btn btn-sm only-practice" onclick="resetPractice()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="questions-container" id="questions-container"></div>
+
+      <div class="focus-nav" id="focus-nav">
+        <button class="btn" id="btn-prev" onclick="moveFocus(-1)">&larr; Previous</button>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700;" id="focus-counter">1 / 85</span>
+        <button class="btn btn-dark" id="btn-next" onclick="moveFocus(1)">Next &rarr;</button>
+      </div>
+
+      <div class="paper-footer-submit">
+        <div style="font-size:12.5px; font-weight:600;">Ready to finish?</div>
+        <button class="btn btn-coral" onclick="promptSubmitTest()">Submit Test</button>
+      </div>
+    </section>
+
+    <div class="resizer" id="resizer" title="Drag to resize"></div>
+
+    <aside class="omr-panel">
+      <div class="omr-head">
+        <span>ANSWER SHEET (1–85)</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber);">TERM 1</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-cell"><div class="stat-val c-blue" id="st-done">0/85</div><div class="stat-lbl">Done</div></div>
+        <div class="stat-cell"><div class="stat-val c-ok" id="st-ok">0</div><div class="stat-lbl" id="lbl-ok">Correct</div></div>
+        <div class="stat-cell"><div class="stat-val c-bad" id="st-bad">0</div><div class="stat-lbl" id="lbl-bad">Wrong</div></div>
+        <div class="stat-cell"><div class="stat-val" id="st-acc">0%</div><div class="stat-lbl" id="lbl-acc">Score</div></div>
+      </div>
+      <div class="omr-body"><div class="omr-grid" id="omr-grid"></div></div>
+      <div class="omr-foot">
+        <button class="btn btn-sm btn-emerald only-practice" style="width:100%; justify-content:center;" onclick="printAnswerKey()">Answer Key PDF</button>
+        <button class="btn btn-coral only-test" style="width:100%; justify-content:center;" onclick="promptSubmitTest()">Submit Test (OMR)</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>MOCK TEST TERM 1</strong> · Abhiuyen - Practice makes perfect</span>
+      <span>&copy; 2026 Abhiuyen · All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <div id="sel-popup">
+    <button class="sw-pop" style="background:var(--hl-1)" onmousedown="applySelectionHighlight(event,1)"></button>
+    <button class="sw-pop" style="background:var(--hl-2)" onmousedown="applySelectionHighlight(event,2)"></button>
+    <button class="sw-pop" style="background:var(--hl-3)" onmousedown="applySelectionHighlight(event,3)"></button>
+    <button class="sw-pop" style="background:var(--hl-4)" onmousedown="applySelectionHighlight(event,4)"></button>
+    <button class="sw-pop" style="background:var(--hl-5)" onmousedown="applySelectionHighlight(event,5)"></button>
+    <button class="pop-btn" onmousedown="speakSelectedText(event)">Speak</button>
+    <button class="pop-btn" onmousedown="saveSelectedVocab(event)">+ Vocab</button>
+  </div>
+
+  <div class="drawer-backdrop" id="vocab-drawer" onclick="if(event.target===this) closeVocabDrawer()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:15px;">Vocabulary Notebook</h3>
+        <button class="btn btn-sm btn-dark" onclick="closeVocabDrawer()">Close</button>
+      </div>
+      <div class="drawer-controls">
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="vocab-add-term" placeholder="Word..." style="flex:1;" />
+          <input type="text" id="vocab-add-note" placeholder="Meaning..." style="flex:1;" />
+          <button class="btn btn-sm btn-coral" onclick="manualAddVocab()">Add</button>
+        </div>
+        <input type="text" id="vocab-search" placeholder="Search..." oninput="renderVocabList()" style="width:100%;" />
+      </div>
+      <div class="vocab-list" id="vocab-list"></div>
+      <div class="drawer-foot">
+        <button class="btn btn-sm" onclick="exportVocabTxt()">.TXT</button>
+        <button class="btn btn-sm" style="margin-left:auto;color:var(--danger);" onclick="clearVocab()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirm-modal" onclick="if(event.target===this) closeModal('confirm-modal')">
+    <div class="modal-card" style="width:min(420px,100%);">
+      <div class="modal-head"><h3 style="margin:0;font-size:16px;">Confirm Submit</h3><button class="btn btn-sm btn-dark" onclick="closeModal('confirm-modal')">Cancel</button></div>
+      <div class="modal-body">
+        <p id="confirm-msg" style="margin-top:0;font-size:14px;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn" onclick="closeModal('confirm-modal')">Back</button>
+          <button class="btn btn-coral" onclick="finalizeTestSubmission()">Submit Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="result-modal" onclick="if(event.target===this) closeModal('result-modal')">
+    <div class="modal-card">
+      <div class="modal-head"><h3 style="margin:0;font-size:16px;">Result — MOCK TEST TERM 1</h3><button class="btn btn-sm btn-dark" onclick="closeModal('result-modal')">Close</button></div>
+      <div class="modal-body" id="result-body"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="print-area"></div>
+
+<script>
+const VOCAB_STORAGE_KEY = 'mock_test_term1_vocab_v1';
+const EXAM_DURATION_SEC = 60 * 60;
+const LETTERS = ['A','B','C','D'];
+const PARTS = ['Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7'];
+
+const PASSAGES = {
+  cloze: {
+    title: 'Part 3 — Choose the word (A, B, C or D) that best fits each blank.',
+    html: `<p>Susan is my best friend. She is tall and has long black <b>(49)</b> __________. She lives in an apartment. Her apartment has a pool, but she rarely <b>(50)</b> __________ to the swimming pool. Her favourite subject <b>(51)</b> __________ I.T. She really likes using computers, so she always goes to the I.T. club at 5:30 p.m. on Fridays. She is very <b>(52)</b> __________. She always helps people when they need help. Susan and I are going to attend a festival <b>(53)</b> __________ school next week. It starts at 10 a.m. and ends at 9 p.m. We <b>(54)</b> __________ and can’t wait to go to the festival.</p>`
+  },
+  read: {
+    title: 'Part 4 — Read the passage carefully.',
+    html: `<p>Hello! My name is Mai. I am a student at Quang Trung Secondary School. My school is large and modern with a big playground. At school, my best friend is Hoa. She has long black hair and a round face. Hoa is very hard-working and friendly. She is good at Maths. She always helps me with my Maths homework.</p>
+    <p>I live in a cosy town house in Da Nang with my parents. My favourite room is my bedroom because it has a big window overlooking a beautiful park. There are many trees and flowers there, so the air is very fresh.</p>
+    <p>This weekend, my family is going to visit Ha Long Bay, one of the most famous natural wonders in Viet Nam. We are going to take a boat trip around the islands and explore some amazing caves. My father says we must bring suncream and hats because it can be sunny. I am very excited about this trip!</p>`
+  }
+};
+
+const SIGNS = {
+  45: `<svg width="160" height="86" viewBox="0 0 160 86"><rect x="4" y="4" width="152" height="78" fill="#fff" stroke="#15171E" stroke-width="2.5"/><text x="80" y="28" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#15171E">OPENING</text><line x1="22" y1="34" x2="138" y2="34" stroke="#15171E" stroke-width="1.5"/><text x="80" y="52" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="15" fill="#15171E">hours</text><text x="80" y="71" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#15171E">8:00 - 16:00</text></svg>`,
+  46: `<svg width="130" height="78" viewBox="0 0 130 78"><rect x="4" y="4" width="122" height="70" fill="#fff" stroke="#15171E" stroke-width="2.5" rx="6"/><text x="65" y="40" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="26" fill="#15171E">24/7</text><text x="65" y="61" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#15171E">SERVICE</text></svg>`,
+  47: `<svg width="136" height="84" viewBox="0 0 136 84"><rect x="4" y="4" width="128" height="76" fill="#15171E" rx="4"/><text x="68" y="30" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">REDUCE</text><text x="68" y="50" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">SPEED</text><text x="68" y="70" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#fff">NOW</text></svg>`,
+  48: `<svg width="176" height="90" viewBox="0 0 176 90"><rect x="6" y="4" width="164" height="58" fill="#fff" stroke="#15171E" stroke-width="2.5"/><rect x="48" y="18" width="46" height="30" rx="4" fill="#15171E"/><circle cx="71" cy="33" r="8" fill="#fff"/><polygon points="94,25 118,16 118,50 94,41" fill="#15171E"/><text x="88" y="79" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" fill="#15171E">VIDEO RECORDING IN OPERATION</text></svg>`
+};
+
+const QUESTIONS = [
+  // PART 1: Q1–Q44 (old Q11–Q54)
+  {id:1,section:'Part 1',type:'mcq',ans:1,stem:'You ______ tell him about this now because it’s very important.',opts:['mustn’t','must','to mustn’t','to must'],exp:'must + V nguyên mẫu: phải làm gì.'},
+  {id:2,section:'Part 1',type:'mcq',ans:1,stem:'You ______ take your cough medicine, then you’ll feel better.',opts:['mustn’t','should','are','shouldn’t'],exp:'should + V: nên làm gì (lời khuyên).'},
+  {id:3,section:'Part 1',type:'mcq',ans:3,stem:'You ______ knock on the door before you enter the office. It is polite to do so.',opts:['can’t','mustn’t','shouldn’t','should'],exp:'should + V: diễn tả lời khuyên về phép lịch sự.'},
+  {id:4,section:'Part 1',type:'mcq',ans:3,stem:'You ______ smoke here. It is forbidden.',opts:['should','must','can','mustn’t'],exp:'mustn’t + V: không được phép làm gì (forbidden = bị cấm).'},
+  {id:5,section:'Part 1',type:'mcq',ans:0,stem:'At this private school, the rules say that all children ______ wear school uniforms.',opts:['must','mustn’t','shouldn’t','don’t have to'],exp:'must diễn tả nghĩa vụ theo nội quy.'},
+  {id:6,section:'Part 1',type:'mcq',ans:3,stem:'Bring your ______ so that you can call me when you get there.',opts:['waterproof coat','tent','compass','mobile phone'],exp:'mobile phone = điện thoại di động, dùng để gọi điện.'},
+  {id:7,section:'Part 1',type:'mcq',ans:2,stem:'We decided to stay ______ in a small house and leave the next morning.',opts:['quickly','cold','overnight','deep'],exp:'stay overnight = ở lại qua đêm.'},
+  {id:8,section:'Part 1',type:'mcq',ans:1,stem:'The ______ gives us some information about the places.',opts:['geography','travel guide','waterfall','national park'],exp:'travel guide = sách/hướng dẫn viên du lịch.'},
+  {id:9,section:'Part 1',type:'mcq',ans:1,stem:'I love my neighbourhood because it is ______. There are not many cars.',opts:['expensive','peaceful','noisy','crowded'],exp:'peaceful = yên bình (phù hợp với ít xe cộ).'},
+  {id:10,section:'Part 1',type:'mcq',ans:0,stem:'Things at this supermarket cost more than at the village market. They are more ______.',opts:['expensive','sleepy','busy','crowded'],exp:'cost more = đắt hơn → more expensive.'},
+  {id:11,section:'Part 1',type:'mcq',ans:3,stem:'We are now living in a historic area of the city, not a ______ one.',opts:['ancient','traditional','old','modern'],exp:'modern (hiện đại) đối lập với historic (lịch sử, lâu đời).'},
+  {id:12,section:'Part 1',type:'mcq',ans:3,stem:'There are many things ______ the desk: a pen, a pencil, two books and four rulers.',opts:['between','next','front','on'],exp:'on the desk = trên mặt bàn.'},
+  {id:13,section:'Part 1',type:'mcq',ans:1,stem:'Mary is sitting ______ me. I can’t see anything.',opts:['behind','in front of','between','under'],exp:'in front of = phía trước (che tầm nhìn).'},
+  {id:14,section:'Part 1',type:'mcq',ans:3,stem:'They have a beautiful garden ______ the house, at the back.',opts:['under','in','between','behind'],exp:'behind = phía sau (at the back).'},
+  {id:15,section:'Part 1',type:'mcq',ans:3,stem:'Don’t stand ______ the TV! We are watching Tom and Jerry!',opts:['behind','next to','under','in front of'],exp:'in front of the TV = trước TV.'},
+  {id:16,section:'Part 1',type:'mcq',ans:3,stem:'Life in a big city costs more. It is ______ than life in the countryside.',opts:['most expensive','more better','better','more expensive'],exp:'more expensive than = đắt đỏ hơn.'},
+  {id:17,section:'Part 1',type:'mcq',ans:1,stem:'Air quality in the area is much ______ than it used to be a few years ago.',opts:['most bad','worse','badder','more bad'],exp:'bad → worse (bất quy tắc).'},
+  {id:18,section:'Part 1',type:'mcq',ans:3,stem:'Travelling by train is ______ than travelling by air.',opts:['cheapest','most cheap','more cheap','cheaper'],exp:'cheap → cheaper than (tính từ ngắn).'},
+  {id:19,section:'Part 1',type:'mcq',ans:1,stem:'Ha Noi is ______ than Hoi An.',opts:['more noisily','noisier','noisy','noisiest'],exp:'noisy → noisier than (đổi y thành i + er).'},
+  {id:20,section:'Part 1',type:'mcq',ans:2,stem:'This book is ______ than the one I bought last week.',opts:['as interesting','interestinger','more interesting','most interesting'],exp:'more + tính từ dài + than.'},
+  {id:21,section:'Part 1',type:'mcq',ans:1,stem:'This place is so ______. There is nothing to play with.',opts:['funny','boring','curious','bonny'],exp:'boring = nhàm chán.'},
+  {id:22,section:'Part 1',type:'mcq',ans:2,stem:'She is so ______. She always makes everybody laugh.',opts:['serious','shy','funny','plump'],exp:'funny = hài hước.'},
+  {id:23,section:'Part 1',type:'mcq',ans:2,stem:'Maria is a ______ student. Every day she studies until 11 p.m.',opts:['lazy','patient','hard-working','thin'],exp:'hard-working = chăm chỉ.'},
+  {id:24,section:'Part 1',type:'mcq',ans:0,stem:'I need ______ eggs for the cake.',opts:['some','an','a lot','any'],exp:'some + danh từ số nhiều trong câu khẳng định.'},
+  {id:25,section:'Part 1',type:'mcq',ans:1,stem:'We haven’t got ______ cheese in the fridge.',opts:['an','any','a','some'],exp:'any dùng trong câu phủ định với danh từ không đếm được.'},
+  {id:26,section:'Part 1',type:'mcq',ans:0,stem:'There isn’t ______ milk in the fridge.',opts:['any','some','a','every'],exp:'any dùng trong câu phủ định (isn’t).'},
+  {id:27,section:'Part 1',type:'mcq',ans:3,stem:'I will put ______ sugar in my coffee.',opts:['a','any','an','some'],exp:'some + danh từ không đếm được trong câu khẳng định.'},
+  {id:28,section:'Part 1',type:'mcq',ans:2,stem:'“Excuse me. Could you tell us the way to the cinema?” – “______”',opts:['Don’t do that.','I’m sorry I don’t like films.','Sure. Go straight ahead. Then turn right.','I have a class.'],exp:'Lời hỏi đường cần câu chỉ đường.'},
+  {id:29,section:'Part 1',type:'mcq',ans:1,stem:'“Let’s go to Chua Cau!” – “______”',opts:['Go straight and turn right.','That’s a great idea.','I think we’re lost.','There’s a girl. Let’s ask her.'],exp:'That’s a great idea = ý kiến hay (đáp lại lời đề nghị Let’s...).'},
+  {id:30,section:'Part 1',type:'mcq',ans:0,stem:'“Is your city green?” – “______”',opts:['Yes, it is. It has a lot of trees.','No, our city is blue.','I don’t talk to you.','I am colouring it.'],exp:'green = nhiều cây xanh, thân thiện môi trường.'},
+  {id:31,section:'Part 1',type:'mcq',ans:2,stem:'What ______ in your spare time? Do you have any hobbies?',opts:['have you done','are you doing','do you do','have you been doing'],exp:'Hỏi thói quen lúc rảnh → Hiện tại đơn.'},
+  {id:32,section:'Part 1',type:'mcq',ans:2,stem:'Don’t talk to him right now. He ______ a book.',opts:['have been reading','read','is reading','have read'],exp:'right now → Hiện tại tiếp diễn (is reading).'},
+  {id:33,section:'Part 1',type:'mcq',ans:3,stem:'My friends and I ______ basketball at the moment.',opts:['play','is playing','plays','are playing'],exp:'at the moment → Hiện tại tiếp diễn (we → are playing).'},
+  {id:34,section:'Part 1',type:'mcq',ans:1,stem:'______ they work hard every day?',opts:['Does','Do','Are','Is'],exp:'Câu hỏi hiện tại đơn với chủ ngữ they → Do.'},
+  {id:35,section:'Part 1',type:'mcq',ans:0,stem:'He often ______ to the cinema.',opts:['goes','go','are going','is going'],exp:'often → Hiện tại đơn (he → goes).'},
+  {id:36,section:'Part 1',type:'mcq',ans:2,stem:'Look! Today she ______ to school by bike.',opts:['is','are going','is going','are'],exp:'Look! → Hiện tại tiếp diễn (she → is going).'},
+  {id:37,section:'Part 1',type:'mcq',ans:3,stem:'<em>Choose the word with a different stress pattern:</em>',opts:['historic','direction','museum','gallery'],exp:'gallery nhấn âm 1; các từ còn lại nhấn âm 2.'},
+  {id:38,section:'Part 1',type:'mcq',ans:2,stem:'<em>Choose the word with a different stress pattern:</em>',opts:['statue','palace','arrive','peaceful'],exp:'arrive nhấn âm 2; các từ còn lại nhấn âm 1.'},
+  {id:39,section:'Part 1',type:'mcq',ans:3,stem:'<em>Choose the word with a different stress pattern:</em>',opts:['beautiful','difficult','interesting','polluted'],exp:'polluted nhấn âm 2; các từ còn lại nhấn âm 1.'},
+  {id:40,section:'Part 1',type:'mcq',ans:1,stem:'<em>Choose the word with a different stress pattern:</em>',opts:['countryside','pagoda','restaurant','motorbike'],exp:'pagoda nhấn âm 2; các từ còn lại nhấn âm 1.'},
+  {id:41,section:'Part 1',type:'mcq',ans:1,stem:'<em>Choose the word whose underlined part is pronounced differently:</em>',opts:['ch<u>ea</u>p','p<u>ea</u>r','cl<u>ea</u>n','p<u>ea</u>ceful'],exp:'pear có ea phát âm /eə/; các từ còn lại /iː/.'},
+  {id:42,section:'Part 1',type:'mcq',ans:0,stem:'<em>Choose the word whose underlined part is pronounced differently:</em>',opts:['b<u>i</u>g','w<u>i</u>de','qu<u>i</u>et','exc<u>i</u>ting'],exp:'big có i phát âm /ɪ/; các từ còn lại /aɪ/.'},
+  {id:43,section:'Part 1',type:'mcq',ans:0,stem:'<em>Choose the word whose underlined part is pronounced differently:</em>',opts:['h<u>ea</u>vy','ch<u>ea</u>p','t<u>ea</u>','s<u>ea</u>'],exp:'heavy có ea phát âm /e/; các từ còn lại /iː/.'},
+  {id:44,section:'Part 1',type:'mcq',ans:3,stem:'<em>Choose the word whose underlined part is pronounced differently:</em>',opts:['f<u>i</u>lm','c<u>i</u>ty','h<u>i</u>storic','n<u>i</u>ce'],exp:'nice có i phát âm /aɪ/; các từ còn lại /ɪ/.'},
+
+  // PART 2: SIGNS (Q45–Q48)
+  {id:45,section:'Part 2',type:'mcq',ans:1,sign:45,stem:'What does the notice mean?',opts:['The café opens in the evening.','The café opens at 8 a.m. and closes at 4 p.m.','The café opens after 16:00.','The café stays open all night.'],exp:'Opening hours 8:00–16:00 = mở cửa từ 8 giờ sáng đến 4 giờ chiều.'},
+  {id:46,section:'Part 2',type:'mcq',ans:3,sign:46,stem:'What does the notice mean?',opts:['This store opens at 7 o’clock.','This store closes at 7 o’clock.','This store opens on 24th July.','This store is always open.'],exp:'24/7 service = mở cửa 24 giờ mỗi ngày, 7 ngày mỗi tuần.'},
+  {id:47,section:'Part 2',type:'mcq',ans:2,sign:47,stem:'What does the notice mean?',opts:['You may choose whether to reduce your speed.','You have to go fast.','You must reduce your speed now.','You can drive fast.'],exp:'Reduce speed now = phải giảm tốc độ ngay.'},
+  {id:48,section:'Part 2',type:'mcq',ans:1,sign:48,stem:'What does the sign mean?',opts:['You can’t use cameras here.','Video cameras are used here.','Cameras are repaired here.','You can buy cameras here.'],exp:'Video recording in operation = khu vực đang được ghi hình.'},
+
+  // PART 3: CLOZE (Q49–Q54)
+  {id:49,section:'Part 3',type:'mcq',passage:'cloze',ans:1,stem:'Blank (49): long black __________',opts:['nose','hair','eye','arm'],exp:'long black hair = mái tóc đen dài.'},
+  {id:50,section:'Part 3',type:'mcq',passage:'cloze',ans:3,stem:'Blank (50): she rarely __________ to the swimming pool.',opts:['have','has','go','goes'],exp:'She + hiện tại đơn → goes.'},
+  {id:51,section:'Part 3',type:'mcq',passage:'cloze',ans:0,stem:'Blank (51): Her favourite subject __________ I.T.',opts:['is','am','are','was'],exp:'Her favourite subject là chủ ngữ số ít → is.'},
+  {id:52,section:'Part 3',type:'mcq',passage:'cloze',ans:2,stem:'Blank (52): She is very __________. She always helps people...',opts:['shy','funny','helpful','selfish'],exp:'helpful = hay giúp đỡ.'},
+  {id:53,section:'Part 3',type:'mcq',passage:'cloze',ans:1,stem:'Blank (53): attend a festival __________ school next week.',opts:['under','at','on','by'],exp:'at school = ở trường.'},
+  {id:54,section:'Part 3',type:'mcq',passage:'cloze',ans:3,stem:'Blank (54): We __________ and can’t wait to go to the festival.',opts:['is exciting','are exciting','is excited','are excited'],exp:'We + are excited (tính từ -ed chỉ cảm xúc người).'},
+
+  // PART 4: READING (Q55–Q60)
+  {id:55,section:'Part 4',type:'mcq',passage:'read',ans:0,stem:'Mai’s best friend Hoa is hard-working and good at Maths.',opts:['True (T)','False (F)'],exp:'Đúng — bài đọc ghi "Hoa is very hard-working and friendly. She is good at Maths."'},
+  {id:56,section:'Part 4',type:'mcq',passage:'read',ans:1,stem:'Mai lives in a big villa with her parents in Da Nang.',opts:['True (T)','False (F)'],exp:'Sai — Mai sống trong "a cosy town house", không phải villa.'},
+  {id:57,section:'Part 4',type:'mcq',passage:'read',ans:0,stem:'Mai likes her bedroom best because she can see a park from the window.',opts:['True (T)','False (F)'],exp:'Đúng — "because it has a big window overlooking a beautiful park."'},
+  {id:58,section:'Part 4',type:'mcq',passage:'read',ans:1,stem:'Mai’s family is not going to visit Ha Long Bay this weekend.',opts:['True (T)','False (F)'],exp:'Sai — bài đọc khẳng định gia đình Mai sẽ đi vịnh Hạ Long cuối tuần này.'},
+  {id:59,section:'Part 4',type:'mcq',passage:'read',ans:2,stem:'What does Hoa look like?',opts:['She is tall and sporty.','She has short curly hair.','She has long black hair and a round face.','She is friendly and hard-working.'],exp:'"She has long black hair and a round face."'},
+  {id:60,section:'Part 4',type:'mcq',passage:'read',ans:1,stem:'What must Mai’s family bring on their trip to Ha Long Bay?',opts:['Warm coats and boots','Suncream and hats','Umbrellas and raincoats','Books and cameras'],exp:'"we must bring suncream and hats because it can be sunny."'},
+
+  // PART 5: WORD FORM (Q61–Q66)
+  {id:61,section:'Part 5',type:'text',prefix:'',placeholder:'Type the word form...',accept:['modernised','modernized'],displayAns:'modernised / modernized',stem:'My neighbourhood has undergone significant changes in recent years. Many of its buildings have been __________. (MODERN)',exp:'Have been + V3 (bị động): modern → modernised / modernized.'},
+  {id:62,section:'Part 5',type:'text',prefix:'',placeholder:'Type the word form...',accept:['comfortably'],displayAns:'comfortably',stem:'I can walk __________ to the local park from my house. (COMFORT)',exp:'Trạng từ bổ nghĩa cho walk: comfort → comfortably.'},
+  {id:63,section:'Part 5',type:'text',prefix:'',placeholder:'Type the word form...',accept:['convenience'],displayAns:'convenience',stem:'The new shopping centre adds a lot of __________ to our daily lives. (CONVENIENT)',exp:'A lot of + danh từ: convenient → convenience.'},
+  {id:64,section:'Part 5',type:'text',prefix:'',placeholder:'Type the word form...',accept:['crowded'],displayAns:'crowded',stem:'During rush hour, the main street can get really __________. (CROWD)',exp:'get + tính từ: crowd → crowded.'},
+  {id:65,section:'Part 5',type:'text',prefix:'',placeholder:'Type the word form...',accept:['friendly'],displayAns:'friendly',stem:'My neighbours are incredibly __________ and always willing to help. (FRIEND)',exp:'Sau are + trạng từ cần tính từ: friend → friendly.'},
+  {id:66,section:'Part 5',type:'text',prefix:'',placeholder:'Type the word form...',accept:['activities'],displayAns:'activities',stem:'You can join many exciting __________ during the festival. (ACT)',exp:'Many + danh từ số nhiều: act → activity → activities.'},
+
+  // PART 6: REARRANGE (Q67–Q71)
+  {id:67,section:'Part 6',type:'text',prefix:'',placeholder:'Type the complete sentence...',accept:['there are many things i like about my neighbourhood'],displayAns:'There are many things I like about my neighbourhood.',stem:'like / many things / about / neighbourhood / There are / I / my /.',exp:'There are + many things + I like about my neighbourhood.'},
+  {id:68,section:'Part 6',type:'text',prefix:'',placeholder:'Type the complete sentence...',accept:['going by car is faster than going by bicycle'],displayAns:'Going by car is faster than going by bicycle.',exp:'Going by car is faster than going by bicycle.'},
+  {id:69,section:'Part 6',type:'text',prefix:'',placeholder:'Type the complete sentence...',accept:['the streets are busy and crowded and the air is quite polluted'],displayAns:'The streets are busy and crowded, and the air is quite polluted.',exp:'The streets are busy and crowded, and the air is quite polluted.'},
+  {id:70,section:'Part 6',type:'text',prefix:'',placeholder:'Type the complete sentence...',accept:['the streets in da nang are noisier and more crowded than those in hue'],displayAns:'The streets in Da Nang are noisier and more crowded than those in Hue.',exp:'The streets in Da Nang are noisier and more crowded than those in Hue.'},
+  {id:71,section:'Part 6',type:'text',prefix:'',placeholder:'Type the complete sentence...',accept:['phu quoc is a very beautiful island in viet nam'],displayAns:'Phu Quoc is a very beautiful island in Viet Nam.',exp:'Phu Quoc is a very beautiful island in Viet Nam.'},
+
+  // PART 7: REWRITE (Q72–Q85)
+  {id:72,section:'Part 7',type:'text',prefix:'We',placeholder:'complete the sentence...',accept:["mustnt pick flowers in the park","must not pick flowers in the park","shouldnt pick flowers in the park","should not pick flowers in the park","we mustnt pick flowers in the park","we shouldnt pick flowers in the park"],displayAns:'We mustn’t pick flowers in the park.',stem:'It is wrong of us to pick flowers in the park.',exp:'It is wrong of us to + V → We mustn’t / shouldn’t + V.'},
+  {id:73,section:'Part 7',type:'text',prefix:'We',placeholder:'complete the sentence...',accept:['must review the lessons for the test','we must review the lessons for the test'],displayAns:'We must review the lessons for the test.',stem:'It is necessary for us to review the lessons for the test.',exp:'It is necessary for us to + V → We must + V.'},
+  {id:74,section:'Part 7',type:'text',prefix:'We',placeholder:'complete the sentence...',accept:['have some chairs and a table in the kitchen','we have some chairs and a table in the kitchen'],displayAns:'We have some chairs and a table in the kitchen.',stem:'There are some chairs and a table in the kitchen.',exp:'There are ... in the kitchen → We have ... in the kitchen.'},
+  {id:75,section:'Part 7',type:'text',prefix:'You',placeholder:'complete the sentence...',accept:['should do sports to keep fit and stay healthy','you should do sports to keep fit and stay healthy'],displayAns:'You should do sports to keep fit and stay healthy.',stem:'Doing sports is a good idea to keep fit and stay healthy.',exp:'A good idea → You should + V.'},
+  {id:76,section:'Part 7',type:'text',prefix:'We',placeholder:'complete the sentence...',accept:['mustnt throw rubbish on the street','must not throw rubbish on the street','shouldnt throw rubbish on the street','should not throw rubbish on the street','we mustnt throw rubbish on the street'],displayAns:'We mustn’t throw rubbish on the street.',stem:'It is wrong of us to throw rubbish on the street.',exp:'We mustn’t / shouldn’t throw rubbish on the street.'},
+  {id:77,section:'Part 7',type:'text',prefix:'Tony',placeholder:'complete the sentence...',accept:['should go to the doctor to check his health','tony should go to the doctor to check his health'],displayAns:'Tony should go to the doctor to check his health.',stem:'I advise Tony to go to the doctor to check his health.',exp:'advise sb to V → sb should V.'},
+  {id:78,section:'Part 7',type:'text',prefix:'The practice tests',placeholder:'complete the sentence...',accept:['are more challenging than the exam','the practice tests are more challenging than the exam'],displayAns:'The practice tests are more challenging than the exam.',stem:'The exam is not as challenging as the practice tests.',exp:'not as + adj + as → so sánh hơn.'},
+  {id:79,section:'Part 7',type:'text',prefix:'Learning Spanish',placeholder:'complete the sentence...',accept:['is more difficult than learning english','learning spanish is more difficult than learning english'],displayAns:'Learning Spanish is more difficult than learning English.',stem:'Learning English is not as difficult as learning Spanish.',exp:'not as difficult as → is more difficult than.'},
+  {id:80,section:'Part 7',type:'text',prefix:'The white dress',placeholder:'complete the sentence...',accept:['is cheaper than the black one','is less expensive than the black one','the white dress is cheaper than the black one'],displayAns:'The white dress is cheaper than the black one.',stem:'The black dress is more expensive than the white one.',exp:'more expensive than → cheaper than / less expensive than.'},
+  {id:81,section:'Part 7',type:'text',prefix:'Why don’t we',placeholder:'complete the sentence...',accept:['have a picnic in the park this sunday','why dont we have a picnic in the park this sunday'],displayAns:'Why don’t we have a picnic in the park this Sunday?',stem:'What about having a picnic in the park this Sunday?',exp:'What about + V-ing? → Why don’t we + V?'},
+  {id:82,section:'Part 7',type:'text',prefix:'Let’s',placeholder:'complete the sentence...',accept:['visit our grandparents next week','lets visit our grandparents next week'],displayAns:'Let’s visit our grandparents next week.',stem:'How about visiting our grandparents next week?',exp:'How about + V-ing? → Let’s + V.'},
+  {id:83,section:'Part 7',type:'text',prefix:'There',placeholder:'complete the sentence...',accept:['is a sink a fridge and a cooker in our kitchen','are a sink a fridge and a cooker in our kitchen','there is a sink a fridge and a cooker in our kitchen'],displayAns:'There is a sink, a fridge and a cooker in our kitchen.',stem:'We have a sink, a fridge and a cooker in our kitchen.',exp:'We have ... → There is / are ...'},
+  {id:84,section:'Part 7',type:'text',prefix:'There',placeholder:'complete the sentence...',accept:['isnt a bookshelf in my bedroom','is not a bookshelf in my bedroom','is no bookshelf in my bedroom','there isnt a bookshelf in my bedroom'],displayAns:'There isn’t a bookshelf in my bedroom.',stem:'I don’t have a bookshelf in my bedroom.',exp:'I don’t have ... → There isn’t ...'},
+  {id:85,section:'Part 7',type:'text',prefix:'My bedroom',placeholder:'complete the sentence...',accept:['has a nice bed and a bookshelf','my bedroom has a nice bed and a bookshelf'],displayAns:'My bedroom has a nice bed and a bookshelf.',stem:'There is a nice bed and a bookshelf in my bedroom.',exp:'There is ... in my bedroom → My bedroom has ...'}
+];
+
+const state = {
+  mode: 'practice', view: 'full', part: 'all', filter: 'all',
+  globalVi: false, autoGrade: true, activeHlColor: 1, eraserMode: false,
+  focusIndex: 0, activeQid: 1,
+  practiceAns: {}, practiceChecked: {},
+  testAns: {}, testSubmitted: false, lastSubmission: null,
+  flagged: {}, viOpen: {},
+  timerSec: EXAM_DURATION_SEC, timerRunning: false, timerHandle: null,
+  vocab: [], lastSelectionText: '', lastSelectionQid: null, lastSelectionRange: null
+};
+
+function normText(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[’‘]/g, "'").replace(/'/g, '')
+    .replace(/[.,!?;:"()]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function isTextCorrect(q, val) {
+  const n = normText(val);
+  if (!n) return false;
+  return q.accept.some(a => normText(a) === n);
+}
+function isQCorrect(q, ansVal) {
+  if (ansVal === undefined || ansVal === '') return false;
+  return q.type === 'mcq' ? ansVal === q.ans : isTextCorrect(q, ansVal);
+}
+function isQAnswered(q, ansVal) {
+  return q.type === 'mcq' ? ansVal !== undefined : String(ansVal || '').trim().length > 0;
+}
+
+function init() {
+  try { state.vocab = JSON.parse(localStorage.getItem(VOCAB_STORAGE_KEY) || '[]'); } catch(e) { state.vocab = []; }
+  document.getElementById('vocab-count').textContent = state.vocab.length;
+  initResizer();
+  initSelectionHandlers();
+  renderAll();
+}
+
+function initResizer() {
+  const resizer = document.getElementById('resizer'), ws = document.getElementById('workspace');
+  let dragging = false;
+  const move = e => {
+    if (!dragging) return;
+    const r = ws.getBoundingClientRect();
+    const x = e.touches ? e.touches[0].clientX : e.clientX;
+    document.documentElement.style.setProperty('--left-ratio', Math.max(48, Math.min(78, ((x-r.left)/r.width)*100)).toFixed(1) + '%');
+  };
+  resizer.addEventListener('mousedown', e => { dragging = true; resizer.classList.add('dragging'); e.preventDefault(); });
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', () => { dragging = false; resizer.classList.remove('dragging'); });
+}
+
+function setMode(m) {
+  state.mode = m;
+  document.body.classList.toggle('mode-practice', m === 'practice');
+  document.body.classList.toggle('mode-test', m === 'test');
+  document.getElementById('btn-mode-practice').classList.toggle('active', m === 'practice');
+  const tb = document.getElementById('btn-mode-test');
+  tb.classList.toggle('active', m === 'test'); tb.classList.toggle('test-active', m === 'test');
+  if (m === 'test' && !state.testSubmitted && !state.timerRunning) startTimer();
+  if (m === 'practice') pauseTimer();
+  renderAll();
+}
+function setView(v) {
+  state.view = v;
+  document.getElementById('btn-view-full').classList.toggle('active', v === 'full');
+  document.getElementById('btn-view-focus').classList.toggle('active', v === 'focus');
+  renderQuestions();
+}
+function setPart(p) {
+  state.part = p;
+  document.querySelectorAll('#part-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.part === p));
+  state.focusIndex = 0; renderQuestions();
+}
+function setFilter(f) {
+  state.filter = f;
+  document.querySelectorAll('#filter-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.filter === f));
+  state.focusIndex = 0; renderQuestions();
+}
+function toggleGlobalVi() {
+  if (state.mode === 'test') return;
+  state.globalVi = !state.globalVi;
+  const b = document.getElementById('btn-global-vi');
+  b.textContent = state.globalVi ? 'VI: On' : 'VI: Off';
+  b.classList.toggle('active', state.globalVi);
+  renderQuestions();
+}
+function toggleItemVi(qid) { state.viOpen[qid] = !state.viOpen[qid]; renderQuestions(); }
+function toggleFlag(qid) { if (state.flagged[qid]) delete state.flagged[qid]; else state.flagged[qid] = true; renderAll(); }
+function reviewWrong() { setMode('practice'); setPart('all'); setFilter('wrong'); }
+function resetPractice() {
+  if (!confirm('Reset all Practice answers?')) return;
+  state.practiceAns = {}; state.practiceChecked = {}; state.flagged = {}; state.viOpen = {}; state.filter = 'all';
+  renderAll();
+}
+
+function startTimer() {
+  if (state.timerHandle) clearInterval(state.timerHandle);
+  state.timerRunning = true; document.getElementById('btn-timer-toggle').textContent = 'Pause';
+  state.timerHandle = setInterval(() => {
+    if (state.timerSec <= 0) { pauseTimer(); finalizeTestSubmission(); return; }
+    state.timerSec--; updateTimerDisplay();
+  }, 1000);
+}
+function pauseTimer() {
+  state.timerRunning = false; if (state.timerHandle) { clearInterval(state.timerHandle); state.timerHandle = null; }
+  const b = document.getElementById('btn-timer-toggle'); if (b) b.textContent = 'Start';
+}
+function toggleTimer() { if (!state.testSubmitted) state.timerRunning ? pauseTimer() : startTimer(); }
+function updateTimerDisplay() {
+  const m = Math.floor(state.timerSec/60), s = state.timerSec%60;
+  document.getElementById('timer-display').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const c = document.getElementById('timer-chip');
+  c.classList.toggle('warn', state.timerSec<=300 && state.timerSec>60);
+  c.classList.toggle('crit', state.timerSec<=60);
+}
+
+function getAnsMap() { return state.mode === 'test' ? state.testAns : state.practiceAns; }
+function isGraded(qid) { return state.mode === 'test' ? state.testSubmitted : !!state.practiceChecked[qid]; }
+function getFilteredQuestions() {
+  const ans = getAnsMap();
+  return QUESTIONS.filter(q => {
+    if (state.part !== 'all' && q.section !== state.part) return false;
+    if (state.filter === 'unanswered' && isQAnswered(q, ans[q.id])) return false;
+    if (state.filter === 'flagged' && !state.flagged[q.id]) return false;
+    if (state.filter === 'wrong' && !(isGraded(q.id) && isQAnswered(q, ans[q.id]) && !isQCorrect(q, ans[q.id]))) return false;
+    if (state.filter === 'correct' && !(isGraded(q.id) && isQCorrect(q, ans[q.id]))) return false;
+    return true;
+  });
+}
+
+function renderAll() { renderQuestions(); renderOMR(); renderStats(); updateTimerDisplay(); }
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  const focusNav = document.getElementById('focus-nav');
+  const list = getFilteredQuestions();
+  if (!list.length) {
+    container.innerHTML = `<div style="text-align:center;padding:36px;color:var(--muted);">No questions match this filter.</div>`;
+    focusNav.classList.remove('show'); return;
+  }
+
+  let toRender = list;
+  if (state.view === 'focus') {
+    state.focusIndex = Math.max(0, Math.min(list.length-1, state.focusIndex));
+    toRender = [list[state.focusIndex]];
+    state.activeQid = toRender[0].id;
+    focusNav.classList.add('show');
+    document.getElementById('focus-counter').textContent = `${state.focusIndex+1} / ${list.length} (Q${toRender[0].id})`;
+    document.getElementById('btn-prev').disabled = state.focusIndex === 0;
+    document.getElementById('btn-next').disabled = state.focusIndex >= list.length-1;
+  } else focusNav.classList.remove('show');
+
+  const ans = getAnsMap();
+  let lastPart = '', shownPassage = {}, html = '';
+
+  toRender.forEach(q => {
+    if (state.view === 'full' && q.section !== lastPart) {
+      lastPart = q.section;
+      html += `<div class="part-divider"><span>${q.section}</span><span class="p-tag">${q.section}</span></div>`;
+    }
+    if (q.passage && !shownPassage[q.passage]) {
+      shownPassage[q.passage] = true;
+      html += `<div class="passage-box"><h4>${PASSAGES[q.passage].title}</h4>${PASSAGES[q.passage].html}</div>`;
+    }
+
+    const val = ans[q.id], graded = isGraded(q.id);
+    const ok = graded && isQCorrect(q, val), bad = graded && isQAnswered(q, val) && !ok;
+    const showVi = state.mode === 'practice' && (state.globalVi || !!state.viOpen[q.id]);
+    const showExp = (state.mode === 'practice' && graded) || (state.mode === 'test' && state.testSubmitted);
+
+    let bodyHtml = '';
+    if (q.type === 'mcq') {
+      const isShort = q.opts.every(o => o.length <= 16);
+      bodyHtml = `<div class="opts-grid ${isShort ? 'short-opts' : ''}">` + q.opts.map((opt, idx) => {
+        const cls = ['opt-btn'];
+        if (graded) { if (idx === q.ans) cls.push('correct'); else if (val === idx) cls.push('wrong'); }
+        else if (val === idx) cls.push('selected');
+        return `<button type="button" class="${cls.join(' ')}" onclick="selectOption(${q.id},${idx})">
+          <span class="opt-letter">${LETTERS[idx]}</span><span>${opt}</span></button>`;
+      }).join('') + `</div>`;
+    } else {
+      const inpCls = ['text-answer-input'];
+      if (graded) inpCls.push(ok ? 'is-ok' : 'is-bad');
+      bodyHtml = `<div class="text-answer-row">
+        ${q.prefix ? `<span class="rewrite-prefix">${escapeHtml(q.prefix)}</span>` : ''}
+        <input class="${inpCls.join(' ')}" type="text" value="${escapeAttr(val || '')}"
+          placeholder="${escapeAttr(q.placeholder)}"
+          ${state.mode==='test' && state.testSubmitted ? 'disabled' : ''}
+          oninput="setTextAnswer(${q.id}, this.value)"
+          onkeydown="if(event.key==='Enter') checkTextQuestion(${q.id})" />
+        <button class="btn btn-sm btn-emerald only-practice" onclick="checkTextQuestion(${q.id})">Check</button>
+      </div>`;
+    }
+
+    const ansLabel = q.type === 'mcq' ? LETTERS[q.ans] : q.displayAns;
+    const statusBadge = graded ? (ok ? '<span class="q-status-tag ok">Correct</span>' : `<span class="q-status-tag bad">${isQAnswered(q,val)?'Wrong':'Skipped'}</span>`) : '';
+
+    html += `<article class="q-card ${ok?'is-correct':''} ${bad?'is-wrong':''} ${state.flagged[q.id]?'is-flagged':''}" id="q-card-${q.id}" data-qid="${q.id}">
+      <div class="q-head">
+        <div class="q-meta"><span class="q-num">Q${String(q.id).padStart(2,'0')}</span>${statusBadge}</div>
+        <div class="q-actions">
+          <button class="icon-btn only-practice ${showVi?'vi-on':''}" onclick="toggleItemVi(${q.id})">VI</button>
+          <button class="icon-btn ${state.flagged[q.id]?'flagged':''}" onclick="toggleFlag(${q.id})">${state.flagged[q.id]?'Flagged':'Flag'}</button>
+        </div>
+      </div>
+      <div class="q-stem">${q.stem}</div>
+      ${q.sign ? `<div class="sign-box">${SIGNS[q.sign]}</div>` : ''}
+      ${showVi ? `<div class="vi-stem show">${escapeHtml(q.exp)}</div>` : ''}
+      ${bodyHtml}
+      <div class="exp-panel ${showExp?'show':''}">
+        <div class="exp-box"><strong>Answer: ${escapeHtml(ansLabel)}</strong> — ${escapeHtml(q.exp)}</div>
+      </div>
+    </article>`;
+  });
+  container.innerHTML = html;
+}
+
+function renderOMR() {
+  const ans = getAnsMap();
+  document.getElementById('omr-grid').innerHTML = QUESTIONS.map(q => {
+    const val = ans[q.id], graded = isGraded(q.id);
+    if (q.type === 'mcq') {
+      const bubbles = q.opts.map((_, idx) => {
+        const cls = ['bubble'];
+        if (graded) { if (idx === q.ans) cls.push('ok'); else if (val === idx) cls.push('bad'); }
+        else if (val === idx) cls.push('picked');
+        return `<button type="button" class="${cls.join(' ')}" onclick="event.stopPropagation(); selectOption(${q.id},${idx},true)">${LETTERS[idx]}</button>`;
+      }).join('');
+      return `<div class="omr-row ${state.activeQid===q.id?'active-q':''} ${state.flagged[q.id]?'is-flagged':''}" onclick="jumpToQuestion(${q.id})">
+        <span class="omr-qnum">${String(q.id).padStart(2,'0')}</span><span class="omr-bubbles">${bubbles}</span></div>`;
+    } else {
+      const done = isQAnswered(q, val), ok = graded && isQCorrect(q, val);
+      const cls = ['omr-pill'];
+      if (graded) cls.push(ok ? 'ok' : 'bad'); else if (done) cls.push('picked');
+      return `<div class="omr-row ${state.activeQid===q.id?'active-q':''} ${state.flagged[q.id]?'is-flagged':''}" onclick="jumpToQuestion(${q.id})">
+        <span class="omr-qnum">${String(q.id).padStart(2,'0')}</span><span class="${cls.join(' ')}">${graded?(ok?'OK':'X'):(done?'Done':'Type')}</span></div>`;
+    }
+  }).join('');
+}
+
+function renderStats() {
+  const ans = getAnsMap(); let done=0, ok=0, bad=0;
+  QUESTIONS.forEach(q => {
+    if (isQAnswered(q, ans[q.id])) done++;
+    if (isGraded(q.id)) { if (isQCorrect(q, ans[q.id])) ok++; else if (isQAnswered(q, ans[q.id])) bad++; }
+  });
+  document.getElementById('st-done').textContent = `${done}/85`;
+  if (state.mode === 'test' && !state.testSubmitted) {
+    document.getElementById('st-ok').textContent = Object.keys(state.flagged).length;
+    document.getElementById('lbl-ok').textContent = 'Flag';
+    document.getElementById('st-bad').textContent = 85 - done;
+    document.getElementById('lbl-bad').textContent = 'Left';
+    document.getElementById('st-acc').textContent = Math.round((done/85)*100) + '%';
+    document.getElementById('lbl-acc').textContent = 'Done';
+  } else {
+    document.getElementById('st-ok').textContent = ok;
+    document.getElementById('lbl-ok').textContent = 'Correct';
+    document.getElementById('st-bad').textContent = bad;
+    document.getElementById('lbl-bad').textContent = 'Wrong';
+    document.getElementById('st-acc').textContent = state.testSubmitted ? ((ok/85)*10).toFixed(1) : ((ok+bad)?Math.round((ok/(ok+bad))*100)+'%':'0%');
+    document.getElementById('lbl-acc').textContent = state.testSubmitted ? '/ 10.0' : 'Score';
+  }
+}
+
+function selectOption(qid, idx, fromOmr=false) {
+  if (!fromOmr) { const sel = window.getSelection(); if (sel && !sel.isCollapsed && sel.toString().trim()) return; }
+  if (state.mode==='test' && state.testSubmitted) return;
+  state.activeQid = qid;
+  if (state.mode==='test') state.testAns[qid] = idx;
+  else { state.practiceAns[qid] = idx; if (state.autoGrade) state.practiceChecked[qid] = true; }
+  if (fromOmr) jumpToQuestion(qid); else { renderQuestions(); renderOMR(); renderStats(); }
+}
+function setTextAnswer(qid, val) {
+  state.activeQid = qid;
+  if (state.mode==='test') state.testAns[qid] = val; else state.practiceAns[qid] = val;
+  renderOMR(); renderStats();
+}
+function checkTextQuestion(qid) { state.practiceChecked[qid] = true; renderAll(); }
+function jumpToQuestion(qid) {
+  state.activeQid = qid;
+  if (state.part !== 'all') setPart('all');
+  if (state.view === 'focus') {
+    const idx = getFilteredQuestions().findIndex(q => q.id === qid);
+    if (idx >= 0) { state.focusIndex = idx; renderAll(); return; }
+  }
+  renderAll();
+  const el = document.getElementById(`q-card-${qid}`);
+  if (el) { el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('focus-highlight'); setTimeout(()=>el.classList.remove('focus-highlight'),800); }
+}
+function moveFocus(d) {
+  const l = getFilteredQuestions();
+  state.focusIndex = Math.max(0, Math.min(l.length-1, state.focusIndex+d));
+  renderQuestions(); renderOMR(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function promptSubmitTest() {
+  if (state.testSubmitted) { openModal('result-modal'); return; }
+  const ans = state.testAns;
+  const done = QUESTIONS.filter(q => isQAnswered(q, ans[q.id])).length;
+  document.getElementById('confirm-msg').innerHTML = `Answered <b>${done} / 85</b> questions. Submit now to see your score?`;
+  openModal('confirm-modal');
+}
+function finalizeTestSubmission() {
+  closeModal('confirm-modal'); pauseTimer(); state.testSubmitted = true;
+  let ok=0, bad=0, skip=0; const stats = {}; PARTS.forEach(p => stats[p] = {ok:0,bad:0,skip:0,total:0});
+  QUESTIONS.forEach(q => {
+    stats[q.section].total++;
+    const v = state.testAns[q.id];
+    if (!isQAnswered(q, v)) { skip++; stats[q.section].skip++; }
+    else if (isQCorrect(q, v)) { ok++; stats[q.section].ok++; }
+    else { bad++; stats[q.section].bad++; }
+  });
+  state.lastSubmission = { name: document.getElementById('cand-name').value.trim() || 'Student', ok, bad, skip, score10: ((ok/85)*10).toFixed(1), stats };
+  const rows = PARTS.map(p => `<tr><td><b>${p}</b></td><td class="c-ok">${stats[p].ok}</td><td class="c-bad">${stats[p].bad}</td><td>${stats[p].skip}</td><td>${stats[p].ok}/${stats[p].total}</td></tr>`).join('');
+  document.getElementById('result-body').innerHTML = `
+    <div class="result-hero">
+      <div class="kpi-box" style="padding:16px 24px;"><div class="big c-ok" style="font-size:28px;">${state.lastSubmission.score10} / 10</div><div class="lbl">SCORE</div></div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="big c-ok">${ok}/85</div><div class="lbl">Correct</div></div>
+        <div class="kpi-box"><div class="big c-bad">${bad}</div><div class="lbl">Wrong</div></div>
+        <div class="kpi-box"><div class="big">${skip}</div><div class="lbl">Skipped</div></div>
+        <div class="kpi-box"><div class="big c-blue">${Math.round((ok/85)*100)}%</div><div class="lbl">Accuracy</div></div>
+      </div>
+    </div>
+    <table class="part-table"><thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Raw</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn btn-coral" onclick="closeModal('result-modal'); setPart('all'); setFilter('wrong');">Review Wrong</button>
+      <button class="btn btn-emerald" onclick="printAnswerKey()">Answer Key PDF</button>
+    </div>`;
+  renderAll(); openModal('result-modal');
+}
+
+function pickHlColor(n) { state.activeHlColor=n; state.eraserMode=false; document.body.classList.remove('eraser-mode'); document.getElementById('btn-eraser').classList.remove('active'); document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('active',Number(s.dataset.hl)===n)); }
+function toggleEraser() { state.eraserMode=!state.eraserMode; document.body.classList.toggle('eraser-mode',state.eraserMode); document.getElementById('btn-eraser').classList.toggle('active',state.eraserMode); }
+function unwrapMark(m) { const p=m.parentNode; while(m.firstChild) p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize(); }
+function clearAllHighlights() { document.querySelectorAll('#questions-container mark.hl').forEach(unwrapMark); }
+
+function initSelectionHandlers() {
+  const c = document.getElementById('questions-container'), p = document.getElementById('sel-popup');
+  c.addEventListener('click', e => { const m = e.target.closest('mark.hl'); if (m && state.eraserMode) { e.preventDefault(); unwrapMark(m); } }, true);
+  document.addEventListener('mouseup', e => {
+    if (e.target.closest('#sel-popup') || state.eraserMode) return;
+    setTimeout(() => {
+      const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) { p.classList.remove('show'); return; }
+      const txt = sel.toString().trim(); if (!txt) { p.classList.remove('show'); return; }
+      const r = sel.getRangeAt(0), anc = r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+      if (!anc || !anc.closest('#questions-container')) { p.classList.remove('show'); return; }
+      state.lastSelectionText = txt; state.lastSelectionRange = r.cloneRange();
+      const card = anc.closest('.q-card'); state.lastSelectionQid = card ? Number(card.dataset.qid) : null;
+      const rect = r.getBoundingClientRect();
+      p.style.left = Math.max(8, Math.min(window.innerWidth-260, rect.left+rect.width/2-110)) + 'px';
+      p.style.top = Math.max(8, rect.top-42) + 'px'; p.classList.add('show');
+    }, 10);
+  });
+}
+function applySelectionHighlight(e, idx) {
+  e.preventDefault(); if (!state.lastSelectionRange) return;
+  try { const m = document.createElement('mark'); m.className = `hl hl-${idx}`; m.appendChild(state.lastSelectionRange.extractContents()); state.lastSelectionRange.insertNode(m); window.getSelection().removeAllRanges(); } catch(err) {}
+  document.getElementById('sel-popup').classList.remove('show');
+}
+function speakSelectedText(e) { e.preventDefault(); if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(state.lastSelectionText); u.lang='en-US'; speechSynthesis.speak(u); } document.getElementById('sel-popup').classList.remove('show'); }
+function saveSelectedVocab(e) { e.preventDefault(); addVocabEntry(state.lastSelectionText, '', state.lastSelectionQid); document.getElementById('sel-popup').classList.remove('show'); }
+
+function openVocabDrawer() { document.getElementById('vocab-drawer').classList.add('show'); renderVocabList(); }
+function closeVocabDrawer() { document.getElementById('vocab-drawer').classList.remove('show'); }
+function addVocabEntry(term, note='', qid=null) {
+  const t = (term||'').trim(); if (!t) return;
+  state.vocab.unshift({term:t, note, qid});
+  try { localStorage.setItem(VOCAB_STORAGE_KEY, JSON.stringify(state.vocab)); } catch(e) {}
+  document.getElementById('vocab-count').textContent = state.vocab.length;
+  showToast(`Saved "${t}"`);
+}
+function manualAddVocab() { const t=document.getElementById('vocab-add-term'), n=document.getElementById('vocab-add-note'); if(!t.value.trim())return; addVocabEntry(t.value,n.value,null); t.value=''; n.value=''; renderVocabList(); }
+function deleteVocab(i) { state.vocab.splice(i,1); localStorage.setItem(VOCAB_STORAGE_KEY, JSON.stringify(state.vocab)); document.getElementById('vocab-count').textContent=state.vocab.length; renderVocabList(); }
+function clearVocab() { state.vocab=[]; localStorage.setItem(VOCAB_STORAGE_KEY,'[]'); document.getElementById('vocab-count').textContent='0'; renderVocabList(); }
+function renderVocabList() {
+  const q = (document.getElementById('vocab-search').value||'').toLowerCase();
+  const list = state.vocab.filter(v => !q || v.term.toLowerCase().includes(q) || (v.note||'').toLowerCase().includes(q));
+  document.getElementById('vocab-list').innerHTML = list.map((v,i)=>`<div class="vocab-item"><div style="display:flex;justify-content:space-between;"><b>${escapeHtml(v.term)}</b><button class="icon-btn" style="color:var(--danger);" onclick="deleteVocab(${i})">Del</button></div><div style="font-size:12px;color:var(--muted);">${escapeHtml(v.note||'')}</div></div>`).join('') || '<div style="text-align:center;color:var(--muted);padding:20px;">No saved words yet.</div>';
+}
+function exportVocabTxt() {
+  const b = new Blob([state.vocab.map((v,i)=>`${i+1}. ${v.term}${v.note?' — '+v.note:''}`).join('\n')], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Mock_Test_Term_1_Vocab.txt'; a.click();
+}
+
+function printAnswerKey() {
+  const cards = QUESTIONS.map(q => {
+    const ansLabel = q.type==='mcq' ? LETTERS[q.ans] : q.displayAns;
+    const opts = q.type==='mcq' ? `<div class="p-opts">${q.opts.map((o,i)=>`<div class="${i===q.ans?'ans-ok':''}">${LETTERS[i]}. ${o}</div>`).join('')}</div>` : '';
+    return `<div class="p-q"><b>Q${q.id}.</b> ${q.stem}${opts}<div class="p-exp"><b>${escapeHtml(ansLabel)}:</b> ${escapeHtml(q.exp)}</div></div>`;
+  }).join('');
+  document.getElementById('print-area').innerHTML = `<div class="p-stripe"></div><div class="p-header"><div><h1>MOCK TEST TERM 1 — ANSWER KEY</h1><div class="p-sub">85 Questions · Abhiuyen - Practice makes perfect</div></div></div>${cards}<div class="p-foot"><span>MOCK TEST TERM 1</span><span>Abhiuyen</span></div>`;
+  setTimeout(() => window.print(), 80);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+let tt=null; function showToast(m) { const e=document.getElementById('toast'); e.textContent=m; e.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('show'),2000); }
+function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escapeAttr(s) { return escapeHtml(s).replace(/'/g,'&#39;'); }
+
+init();
+</script>
+</body>
+</html>
